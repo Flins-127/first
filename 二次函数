@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>"神奇的二次函数图像来啦"</title>
+    <style>
+      body{
+        background-color:aliceblue;
+        font-family:Arial,sans-serif;
+        text-align:center;
+        padding-top:55px;
+      }
+      input {
+            width: 60px;
+            font-size: 18px;
+            margin: 5px;
+        }
+      button {
+            font-size: 18px;
+            padding: 5px 12px;
+            margin: 10px;
+        }
+
+      canvas {
+            background-color: white;
+            border: 1px solid black;
+            margin-top: 20px;
+        }
+    h1{
+        color-#333366
+    }
+    p{
+        color-color: #444444;
+        font-size: 18px;
+    }
+   </style>
+   
+</head>
+<body>
+    <h1>"你好，这里是一个二次函数图像显示网页。"</h1>
+    <p>"欢迎来到这里。
+      请根据你的需要填写二次函数y=ax²+bx+c"</p>
+      a = <input id="a" type="number" value="1">
+      b = <input id="b" type="number" value="0">
+      c = <input id="c" type="number" value="0">
+      <br>
+    <button onclick="drawGraph()">画图</button>
+
+    <canvas id="graph" width="500" height="400"></canvas>
+    <script>
+      function drawGraph() {
+          let a = Number(document.getElementById("a").value);
+          let b = Number(document.getElementById("b").value);
+          let c = Number(document.getElementById("c").value);
+
+          let canvas = document.getElementById("graph");
+          let ctx = canvas.getContext("2d");
+
+          let w = canvas.width;
+          let h = canvas.height;
+
+          ctx.clearRect(0, 0, w, h);
+
+          ctx.beginPath();
+          ctx.moveTo(0, h / 2);
+          ctx.lineTo(w, h / 2);
+          ctx.moveTo(w / 2, 0);
+          ctx.lineTo(w / 2, h);
+          ctx.stroke();
+
+          ctx.beginPath();
+          for (let px = 0; px <= w; px++) {
+              let x = (px - w / 2) / 25;
+              let y = a * x * x + b * x + c;
+              let py = h / 2 - y * 25;
+
+              if (px === 0) {
+                  ctx.moveTo(px, py);
+              } else {
+                  ctx.lineTo(px, py);
+              }
+          }
+          ctx.strokeStyle = "red";
+          ctx.stroke();
+      }
+
+      drawGraph();
+  </script>
+</body>
+</html>
